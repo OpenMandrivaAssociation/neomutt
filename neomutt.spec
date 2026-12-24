@@ -1,11 +1,9 @@
 %global debug_package %{nil}
 
 # compile against kerberos
-%define enable_krb5	0
-%{?_with_kerberos:	%global enable_krb5 1}
-# enable sasl2
-# note that sasl2 includes kerberos support via sasl
-%define enable_sasl2	1
+%bcond_with kerberos
+# enable sasl2 (includes kerberos via sasl)
+%define enable_sasl2 1
 
 Name:           neomutt
 Version:        20260616
@@ -28,7 +26,7 @@ BuildRequires:  pkgconfig(gpgme)
 %if %enable_sasl2
 BuildRequires:  pkgconfig(libsasl2)
 %endif
-%if %enable_krb5
+%if %{with kerberos}
 BuildRequires:	krb5-devel
 %endif
 BuildRequires:  xsltproc
@@ -40,7 +38,9 @@ BuildRequires:  lynx
 
 Requires:       urlscan
 Requires:       sasl-plug-login
+%if %{with kerberos}
 Requires:	    sasl-plug-gssapi
+%endif
 
 %description
 What is NeoMutt?
@@ -67,36 +67,27 @@ This package contains the documentation and examples for NeoMutt.
 
 %build
 export CC=cc
-./configure \
-    --lua \
-    --gpgme \
-    --full-doc \
-    --gnutls \
-    --docdir=%{_docdir}/%{name}-doc \
-    --bdb \
-    --pgp \
-    --smime \
-    --locales-fix \
-    --idn2 \
-    --pcre2 \
-    --zstd \
-    --zlib \
-    --disable-idn \
-    --libdir=%{_libdir} \
-    --disable-maintainer-mode \
-    --disable-dependency-tracking \
-    --with-sqlite=%{_libdir} \
-    --with-lock \
-    %if %enable_krb5
-        --gss \
-    %else
-        --disable-gss \
-    %endif
-    %if %enable_sasl2
-        --sasl
-    %else
-        --disable-sasl
-	%endif
+
+conf_opts="--lua --gpgme --full-doc --gnutls"
+conf_opts="$conf_opts --docdir=%{_docdir}/%{name}-doc"
+conf_opts="$conf_opts --bdb --pgp --smime --locales-fix --idn2 --pcre2 --zstd --zlib"
+conf_opts="$conf_opts --disable-idn --libdir=%{_libdir}"
+conf_opts="$conf_opts --disable-maintainer-mode --disable-dependency-tracking"
+conf_opts="$conf_opts --sqlite --with-lock"
+
+%if %{with kerberos}
+conf_opts="$conf_opts --gss"
+%else
+conf_opts="$conf_opts --disable-gss"
+%endif
+
+%if %enable_sasl2
+conf_opts="$conf_opts --sasl"
+%else
+conf_opts="$conf_opts --disable-sasl"
+%endif
+
+./configure $conf_opts
 
 # neomutt automatically adds /lib and /usr/lib regardless of arch, so this fixes it
 sed -i "s|L/lib|L/%{_lib}|g" Makefile
