@@ -12,13 +12,12 @@ Version:        20260616
 Release:        1
 Summary:        A command line mail reader based on Mutt
 Group:          Networking/Mail
-License:        GPLv2
+License:        GPL‑2.0‑only
 URL:            https://www.neomutt.org/
 Source0:        https://github.com/neomutt/neomutt/archive/refs/tags/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  pkgconfig(lua)
 BuildRequires:  pkgconfig(ncursesw)
-BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(gnutls)
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(libidn2)
@@ -32,14 +31,13 @@ BuildRequires:  pkgconfig(libsasl2)
 %if %enable_krb5
 BuildRequires:	krb5-devel
 %endif
-BuildRequires:  doxygen
 BuildRequires:  xsltproc
 BuildRequires:  docbook-dtds
 BuildRequires:  docbook-style-xsl
-BuildRequires:  docbook-utils
-BuildRequires:  linuxdoc-tools
 BuildRequires:  db-devel >= 5.3
 BuildRequires:  gettext
+BuildRequires:  lynx
+
 Requires:       urlscan
 Requires:       sasl-plug-login
 Requires:	    sasl-plug-gssapi
@@ -74,7 +72,6 @@ export CC=cc
     --gpgme \
     --full-doc \
     --gnutls \
-    --ssl \
     --docdir=%{_docdir}/%{name}-doc \
     --bdb \
     --pgp \
