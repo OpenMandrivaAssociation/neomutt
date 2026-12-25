@@ -35,6 +35,7 @@ BuildRequires:  docbook-style-xsl
 BuildRequires:  db-devel >= 5.3
 BuildRequires:  gettext
 BuildRequires:  lynx
+BuildRequires:  tcl
 
 Requires:       urlscan
 Requires:       sasl-plug-login
