@@ -36,6 +36,7 @@ BuildRequires:  db-devel >= 5.3
 BuildRequires:  gettext
 BuildRequires:  lynx
 BuildRequires:  tcl
+BuildRequires:  make
 
 Requires:       urlscan
 Requires:       sasl-plug-login
