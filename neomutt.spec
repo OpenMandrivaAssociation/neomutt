@@ -67,6 +67,15 @@ This package contains the documentation and examples for NeoMutt.
 
 %build
 export CC=cc
+# autosetup probes only tclsh, tclsh8.5-8.7; Cooker ships tclsh9.x
+autosetup_tclsh=""
+for _t in tclsh tclsh9.1 tclsh9.0 tclsh8.6; do
+    if command -v "$_t" >/dev/null 2>&1; then
+        autosetup_tclsh="$(command -v "$_t")"
+        break
+    fi
+done
+export autosetup_tclsh
 
 conf_opts="--lua --gpgme --full-doc --gnutls"
 conf_opts="$conf_opts --docdir=%{_docdir}/%{name}-doc"
